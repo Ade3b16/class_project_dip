@@ -1,0 +1,45 @@
+# Data directories (large, not tracked)
+data/
+results/
+sample_results/
+step1_raw_standardized/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter notebooks (optional, uncomment if needed)
+# *.ipynb
+# .ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Metrics output (optional - track separately if needed)
+# metrics/*.csv
+
+# Model weights (if large)
+models/
+weights/
