@@ -10,6 +10,34 @@ Scope
 - Extension: explore non-medical image types (natural images, CT) for cross-domain comparison.
 - SR methods to compare (initial list): `SynthSR`, `3D SR U-Net`, `Iso U-Net`, `SynthSeg` (for segmentation-assisted upsampling), `UDSR` (or other learned SR methods). Add more baselines (bicubic, trilinear, Lanczos) as simple interpolation baselines.
 
+Baseline strategy
+-----------------
+
+For the first stage of the project, we will keep the baseline set intentionally small and defensible.
+
+1. Trilinear interpolation on 3D MRI volumes.
+   - This is the primary no-learning baseline.
+   - It is the fairest reference point for anisotropic MRI because it respects the 3D volume structure.
+   - It gives a quick sanity check for how much detail can be recovered without any learned prior.
+
+2. Classical interpolation baseline with sharper slice-wise reconstruction.
+   - Use bicubic or Lanczos interpolation on slices if we want a stronger classical comparator.
+   - This baseline is useful because it is still simple, fast, and easy to reproduce.
+   - It helps show whether the learned methods are improving over standard interpolation or just matching it.
+
+3. Learned SR baseline will be implemented later.
+   - The first learned model will be a small 3D SR U-Net.
+   - It is intentionally deferred so we can validate the data pipeline, degradation process, and metric code first.
+   - Once the interpolation baselines are stable, the learned baseline can be added without changing the evaluation protocol.
+
+Justification
+-------------
+
+- Starting with interpolation baselines keeps the experiment simple and makes failures easier to interpret.
+- The project will have a clean low-complexity reference before adding model training and tuning.
+- Using 3D interpolation first is appropriate for MRI because the data are volumetric and slice relationships matter.
+- Deferring the learned baseline reduces the risk of debugging training and preprocessing at the same time.
+
 Super-resolution methods (short descriptions)
 -------------------------------------------
 
@@ -65,6 +93,7 @@ Implementation plan and scripts
 -------------------------------
 
 - `00_prepare_raw_baseline.py`: preprocess raw MRI volumes, create skull-stripped and intensity-normalised caches.
+- `01_make_baseline_interpolations.py`: generate the initial interpolation baselines used in phase 1 of the project.
 - `01_make_lr_pairs.py`: generate LR–HR training pairs with configurable downsampling, blur, and noise parameters.
 - `02_train_sr.py`: training harness supporting multiple network backbones and configs.
 - `03_infer_sr.py`: run inference on test split and save SR outputs in `sr_results/` (organised by method and downsampling factor).

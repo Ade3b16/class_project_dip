@@ -1,6 +1,5 @@
 # Data directories (large, not tracked)
 data/
-results/
 sample_results/
 step1_raw_standardized/
 

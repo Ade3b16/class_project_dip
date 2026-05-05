@@ -1,6 +1,6 @@
 # Digital Image Processing (DIP) - Super-Resolution Project
 
-Comparative analysis of super-resolution methods for medical MRI images for a University of Pennsylvania Digital Image Processing course project.
+Comparative analysis of super-resolution methods for medical MRI images for a University Digital Image Processing course project.
 
 ## Project Structure
 
