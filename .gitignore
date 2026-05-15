@@ -40,5 +40,4 @@ Thumbs.db
 # metrics/*.csv
 
 # Model weights (if large)
-models/
 weights/
